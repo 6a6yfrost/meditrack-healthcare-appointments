@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply text-slate-800 antialiased;
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(99, 102, 241, 0.06), transparent 32rem),
+    radial-gradient(ellipse at 94% 58%, rgba(236, 72, 153, 0.035), transparent 30rem),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220' fill='none'%3E%3Cg stroke='%23313d72' stroke-opacity='.055' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 42h18m-9-9v18'/%3E%3Cpath d='M142 169h28l10-15 12 31 12-53 11 37h30'/%3E%3Ccircle cx='206' cy='52' r='11'/%3E%3Cpath d='M206 46v12m-6-6h12'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 260px 220px;
+  background-attachment: fixed;
+}
+
+::selection { @apply bg-pink-100 text-primary-900; }
+
+.auth-grid {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.16), transparent 24rem),
+    radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.12), transparent 22rem);
+}
+
+.navy-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
