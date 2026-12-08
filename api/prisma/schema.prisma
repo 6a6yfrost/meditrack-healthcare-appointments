@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -30,7 +31,7 @@ model User {
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   doctor       Doctor?
-  appointments Appointment[]  @relation("PatientAppointments")
+  appointments Appointment[] @relation("PatientAppointments")
   notifications Notification[]
 }
 
@@ -42,29 +43,29 @@ model Specialty {
 }
 
 model Doctor {
-  id             String         @id @default(uuid())
-  userId         String         @unique
-  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  specialtyId    String
-  specialty      Specialty      @relation(fields: [specialtyId], references: [id])
-  qualifications String
-  experience     Int            @default(0)
-  consultationFee Float         @default(0)
-  biography      String?
-  isActive       Boolean        @default(true)
-  availabilities Availability[]
-  appointments   Appointment[]
+  id              String         @id @default(uuid())
+  userId          String         @unique
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialtyId     String
+  specialty       Specialty      @relation(fields: [specialtyId], references: [id])
+  qualifications  String
+  experience      Int            @default(0)
+  consultationFee Float          @default(0)
+  biography       String?
+  isActive        Boolean        @default(true)
+  availabilities  Availability[]
+  appointments    Appointment[]
 }
 
 model Availability {
-  id                 String  @id @default(uuid())
-  doctorId           String
-  doctor             Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  dayOfWeek          Int
-  startTime          String
-  endTime            String
+  id                  String  @id @default(uuid())
+  doctorId            String
+  doctor              Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  dayOfWeek           Int
+  startTime           String
+  endTime             String
   appointmentDuration Int     @default(30)
-  isActive           Boolean @default(true)
+  isActive            Boolean @default(true)
 }
 
 model Appointment {
